@@ -1,0 +1,14 @@
+{
+  "name": "coach-sportif-web",
+  "version": "1.0.0",
+  "description": "Coach Sportif IA - Interface Web (Force + Nutrition + Récupération)",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve . -p 3000",
+    "build": "echo 'No build step - vanilla JS'"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}

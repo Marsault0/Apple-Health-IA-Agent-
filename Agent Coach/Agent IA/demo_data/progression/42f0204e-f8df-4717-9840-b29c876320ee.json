@@ -1,0 +1,14 @@
+{
+  "id": "42f0204e-f8df-4717-9840-b29c876320ee",
+  "exercise_category": "run",
+  "progression_type": "rpe_based",
+  "load_increment_kg": 0.0,
+  "rep_range": [
+    30,
+    60
+  ],
+  "target_rpe": 6,
+  "deload_every_weeks": 6,
+  "deload_volume_pct": 0.6,
+  "deload_intensity_pct": 0.8
+}

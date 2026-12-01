@@ -1,0 +1,32 @@
+{
+  "id": "240eace4-ce9a-420d-8206-d2f0ee32d1d3",
+  "created_at": "2026-11-16T21:52:18.910075",
+  "updated_at": "2026-11-16T21:52:18.910179",
+  "name": "Test",
+  "birth_date": "2000-01-01",
+  "sex": "male",
+  "height_cm": 180.0,
+  "primary_goals": [
+    "strength",
+    "power"
+  ],
+  "secondary_goals": [],
+  "sport_specific": null,
+  "activity_level": "light",
+  "equipment_access": "minimal",
+  "training_days_per_week": 3,
+  "session_duration_min": 60,
+  "preferred_split": "full_body",
+  "injuries_limitations": [],
+  "disliked_exercises": [],
+  "liked_exercises": [],
+  "dietary_restrictions": [],
+  "target_calories": null,
+  "target_protein_g_per_kg": 2.0,
+  "current_weight_kg": 80.0,
+  "current_body_fat_pct": 15.0,
+  "resting_hr": null,
+  "max_hr": null,
+  "vo2max_estimate": null,
+  "vma_kmh": null
+}

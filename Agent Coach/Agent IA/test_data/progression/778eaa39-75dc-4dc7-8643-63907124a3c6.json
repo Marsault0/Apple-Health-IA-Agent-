@@ -1,0 +1,14 @@
+{
+  "id": "778eaa39-75dc-4dc7-8643-63907124a3c6",
+  "exercise_category": "push_horizontal",
+  "progression_type": "double_progression",
+  "load_increment_kg": 2.5,
+  "rep_range": [
+    8,
+    12
+  ],
+  "target_rpe": 7,
+  "deload_every_weeks": 6,
+  "deload_volume_pct": 0.6,
+  "deload_intensity_pct": 0.8
+}

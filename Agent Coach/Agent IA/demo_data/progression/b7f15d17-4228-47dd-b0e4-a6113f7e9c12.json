@@ -1,0 +1,14 @@
+{
+  "id": "b7f15d17-4228-47dd-b0e4-a6113f7e9c12",
+  "exercise_category": "core_anti_extension",
+  "progression_type": "linear",
+  "load_increment_kg": 0.0,
+  "rep_range": [
+    30,
+    60
+  ],
+  "target_rpe": 8,
+  "deload_every_weeks": 6,
+  "deload_volume_pct": 0.6,
+  "deload_intensity_pct": 0.8
+}

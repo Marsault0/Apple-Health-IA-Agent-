@@ -1,0 +1,100 @@
+# Mémoire - Agent Coach Sportif IA
+
+## Projet
+Coach sportif IA personnel local qui génère des programmes d'entraînement et donne des conseils personnalisés basés sur performances, objectifs, récupération, nutrition.
+
+## Statut
+✅ **Core terminé et testé** - Architecture modulaire prête pour migration web future
+
+## Structure créée
+```
+C:\Users\Mars\sport-coach\
+├── core/
+│   ├── models.py       # Modèles Pydantic complets (Profile, Workout, Metrics, Nutrition, Program, Exercise...)
+│   ├── storage.py      # Stockage JSON thread-safe avec abstraction (migrable SQLite/PostgreSQL)
+│   ├── planner.py      # Générateur programmes (périodisation, progression double/linear/RPE, splits)
+│   ├── analyzer.py     # Analyse: progression exercices, volume musculaire, readiness, plateaux, body comp
+│   └── advisor.py      # Conseils contextuels: nutrition, récup, training, lifestyle, mindset
+├── cli/
+│   └── main.py         # CLI complet (init, today, report, log, metrics, nutrition, analysis, program, export/import)
+├── data/               # Données locales auto-créées
+├── requirements.txt    # pydantic, pydantic-settings
+└── README.md
+```
+
+## Commandes CLI testées et fonctionnelles
+- `coach init` → Création profil interactif (objectifs, équipement, blessures, split, fréquence)
+- `coach today` → Séance du jour générée (exercices, séries, reps, RPE, repos)
+- `coach report` → Rapport quotidien (readiness 0-100 + conseils priorisés + séance)
+- `coach log` → Logging séance interactive (séries, poids, RPE)
+- `coach metrics body` → Poids, % gras, mensurations
+- `coach metrics recovery` → Sommeil, HRV, FC repos, fatigue, courbatures, motivation, stress
+- `coach nutrition` → Track repas (type, macros, timing peri-wo)
+- `coach analysis` → Progression exercices, volume musculaire, plateaux, tendances poids, résumé semaine
+- `coach program current/next` → Gestion mésocycles (accumulation→intensification→réalisation→deload)
+- `coach export/import` → Backup/restore JSON complet
+
+## Fonctionnalités clés implémentées
+
+### Modèles de données (Pydantic v2)
+- UserProfile: objectifs, équipement, blessures, split, nutrition targets, cardio baselines
+- WorkoutSession: planifié + réalisé (exercices, séries, RPE, volume, durée)
+- BodyMetrics/RecoveryMetrics/NutritionLog: tracking quotidien structuré
+- TrainingProgram: mésocycles 4-8 sem, template hebdo, periodization notes
+- Exercise catalog: 60+ exercices classés par pattern (squat, hinge, push/pull H/V, core, carry, cardio, mobility)
+- ProgressionRule: double progression, linear, RPE-based, percentage, wave + deload auto
+
+### Planification intelligente
+- Splits: full_body (2-3j), upper_lower (4j), push_pull_legs (5-6j), hybrid force+cardio
+- Sélection exercices selon équipement (none → minimal → home_gym → commercial)
+- Exclusion blessures (épaule → pas push/pull vertical, genou → pas squat, dos → pas hinge/pull)
+- Progression hebdo: double progression (reps → charge), linear, RPE-based, deload auto chaque 6 sem
+- Cardio intégré selon objectifs (VO2max → intervalles, fat_loss → zone 2, endurance → tempo/long)
+
+### Analyse performance
+- Progression par exercice: 1RM estimé (Epley), volume, RPE moyen, tendance (improving/stable/declining)
+- Volume par groupe musculaire (28j): séries, volume kg, fréquence/sem
+- Readiness score (0-100): sommeil, HRV, fatigue, courbatures, motivation, stress, ACWR (charge aiguë/chronique)
+- Détection plateaux: stagnation 1RM >3 sem → suggestions (variante, volume, plage reps, deload)
+- Tendances composition corporelle: poids kg/sem, % gras, projection objectifs
+
+### Conseils personnalisés (Advisor)
+- **Readiness-based**: rest / active_recovery / train_light / train_moderate / train_hard
+- **Nutrition**: calories vs TDEE, protéines vs cible (2g/kg), timing peri-wo, hydratation
+- **Récupération**: sommeil <7h, HRV basse, stress élevé → protocoles concrets
+- **Progression**: plateaux détectés + suggestions, renforcement positif si progression
+- **Body comp**: stall fat loss / perte trop rapide / bulk stall / % gras up
+- **Revue hebdo**: adhérence, volume, protéines moyennes, dette sommeil
+
+## Prochaines étapes suggérées
+
+### Court terme (v1.1)
+- [ ] Ajouter commandes `coach history` (voir séances passées) et `coach progress <exercice>` (graphique ASCII progression)
+- [ ] Timer de repos intégré dans `coach log`
+- [ ] Export CSV pour analyse externe (Excel/Sheets)
+- [ ] Rappels quotidiens (métriques récup, nutrition) via notifications système
+
+### Moyen terme (v2.0 - Web)
+- [ ] Backend FastAPI exposant core services (planner, analyzer, advisor)
+- [ ] Frontend React/Next.js: dashboard readiness, calendrier séances, graphiques progression
+- [ ] Auth multi-utilisateurs + partage programmes coach→athlète
+- [ ] Intégration wearables (Garmin, Whoop, Oura, Apple Health) via API
+- [ ] Computer vision: analyse technique vidéo (optionnel)
+
+### Idées avancées
+- [ ] LLM integration: chat coach pour questions "pourquoi cet exercice ?", "remplace par quoi ?"
+- [ ] Auto-régulation: ajuster séance du jour selon readiness matin (déjà en place via advisor)
+- [ ] Prédiction 1RM / date objectif via régression sur historique
+- [ ] Période "peaking" pour compétition (powerlifting, course, sport spécifique)
+
+## Notes techniques
+- Python 3.11+ requis (Pydantic v2)
+- Stockage: JSON par entité (1 fichier = 1 workout/metric/log) → simple, lisible, git-friendly
+- Thread-safe: locks par storage pour écritures concurrentes
+- Pas de dépendances lourdes (pas de DB, pas de pandas, pas de numpy)
+- Migration future: `DataManager` swap JSONStorage → SQLiteStorage → PostgreSQLStorage sans changer le code core
+
+## Fichiers à sauvegarder
+- `C:\Users\Mars\sport-coach\` (code source)
+- `C:\Users\Mars\sport-coach\data\` (données utilisateur)
+- `D:\Agent IA - Claude Code\Mémoire\Mémoire Coach Agent IA.txt` (ce fichier)

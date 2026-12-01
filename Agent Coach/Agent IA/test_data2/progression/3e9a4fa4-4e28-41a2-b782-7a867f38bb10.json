@@ -1,0 +1,14 @@
+{
+  "id": "3e9a4fa4-4e28-41a2-b782-7a867f38bb10",
+  "exercise_category": "pull_vertical",
+  "progression_type": "rpe_based",
+  "load_increment_kg": 2.5,
+  "rep_range": [
+    6,
+    12
+  ],
+  "target_rpe": 7,
+  "deload_every_weeks": 6,
+  "deload_volume_pct": 0.6,
+  "deload_intensity_pct": 0.8
+}

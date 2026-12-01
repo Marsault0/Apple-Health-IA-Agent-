@@ -1,0 +1,17 @@
+{
+  "id": "e0bd0841-5c17-48f3-89b1-5c6fd914fe29",
+  "date": "2026-11-16",
+  "weight_kg": 78.0,
+  "body_fat_pct": 15.0,
+  "muscle_mass_kg": null,
+  "waist_cm": 85.0,
+  "hip_cm": null,
+  "chest_cm": null,
+  "arm_cm": null,
+  "thigh_cm": null,
+  "calf_cm": null,
+  "neck_cm": null,
+  "measured_at": "2026-11-16T21:53:31.429307",
+  "method": "scale_bioimpedance",
+  "notes": ""
+}

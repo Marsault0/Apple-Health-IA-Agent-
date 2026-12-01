@@ -1,0 +1,35 @@
+{
+  "id": "7039813b-c70e-421a-a9e4-2d97f9ac3aa7",
+  "created_at": "2026-11-16T22:22:41.033701",
+  "updated_at": "2026-11-16T22:22:41.033889",
+  "name": "Alex",
+  "birth_date": "1995-05-15",
+  "sex": "male",
+  "height_cm": 180.0,
+  "primary_goals": [
+    "strength",
+    "power",
+    "fat_loss"
+  ],
+  "secondary_goals": [],
+  "sport_specific": null,
+  "activity_level": "moderate",
+  "equipment_access": "home_gym",
+  "training_days_per_week": 4,
+  "session_duration_min": 60,
+  "preferred_split": "upper_lower",
+  "injuries_limitations": [
+    "epaule droite"
+  ],
+  "disliked_exercises": [],
+  "liked_exercises": [],
+  "dietary_restrictions": [],
+  "target_calories": null,
+  "target_protein_g_per_kg": 2.0,
+  "current_weight_kg": 82.0,
+  "current_body_fat_pct": 18.0,
+  "resting_hr": null,
+  "max_hr": null,
+  "vo2max_estimate": null,
+  "vma_kmh": null
+}

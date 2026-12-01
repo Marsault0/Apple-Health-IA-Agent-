@@ -1,0 +1,14 @@
+{
+  "id": "97e5000a-18d7-4f2c-aee5-afdaa02666e0",
+  "exercise_category": "hinge",
+  "progression_type": "double_progression",
+  "load_increment_kg": 2.5,
+  "rep_range": [
+    6,
+    10
+  ],
+  "target_rpe": 7,
+  "deload_every_weeks": 6,
+  "deload_volume_pct": 0.6,
+  "deload_intensity_pct": 0.8
+}

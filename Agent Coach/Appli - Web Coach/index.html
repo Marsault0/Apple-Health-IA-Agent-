@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Eye Sports - Entrainement personnalise local (Force + Nutrition + Recuperation)">
+    <title>The Eye Sports</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <link rel="stylesheet" href="css/app.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body>
+    <div class="mountain-bg" aria-hidden="true">
+        <svg class="mountain-svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
+            <path class="mountain-layer-1" d="M0,160 C200,80 400,180 600,120 C800,60 1000,160 1200,100 C1400,40 1440,80 1440,80 L1440,320 L0,320 Z"></path>
+            <path class="mountain-layer-2" d="M0,200 C250,140 500,220 750,160 C1000,100 1250,200 1440,140 L1440,320 L0,320 Z"></path>
+            <path class="mountain-layer-3" d="M0,240 C300,200 600,260 900,200 C1200,140 1440,200 1440,200 L1440,320 L0,320 Z"></path>
+        </svg>
+    </div>
+
+    <header class="app-header">
+        <nav>
+            <ul class="nav-brand">
+                <li><strong>The Eye Sports</strong></li>
+            </ul>
+            <ul class="nav-links">
+                <li><a href="#" data-tab="dashboard" class="nav-link active">Tableau de bord</a></li>
+                <li><a href="#" data-tab="today" class="nav-link">Seance du jour</a></li>
+                <li><a href="#" data-tab="log" class="nav-link">Logger seance</a></li>
+                <li><a href="#" data-tab="metrics" class="nav-link">Metriques</a></li>
+                <li><a href="#" data-tab="nutrition" class="nav-link" id="nav-nutrition">Nutrition</a></li>
+                <li><a href="#" data-tab="analysis" class="nav-link">Analyse</a></li>
+                <li><a href="#" data-tab="program" class="nav-link">Programme</a></li>
+                <li><a href="#" data-tab="settings" class="nav-link">Parametres</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Onglet Tableau de bord -->
+        <section id="tab-dashboard" class="tab-content active" role="tabpanel">
+            <div class="dashboard-header">
+                <h1>Tableau de bord</h1>
+                <div class="readiness-badge" id="readiness-badge">
+                    <span class="readiness-score" id="readiness-score">--</span>
+                    <span class="readiness-label" id="readiness-label">Readiness</span>
+                </div>
+            </div>
+
+            <div class="stats-grid" id="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-workouts-week">0</span>
+                        <span class="stat-label">Seances cette semaine</span>
+                    </div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-volume-week">0 kg</span>
+                        <span class="stat-label">Volume charge (semaine)</span>
+                    </div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-progress-count">0</span>
+                        <span class="stat-label">Exercices en progression</span>
+                    </div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-sleep-avg">--h</span>
+                        <span class="stat-label">Sommeil moyen (7j)</span>
+                    </div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-protein-avg">--g</span>
+                        <span class="stat-label">Proteines moyennes (7j)</span>
+                    </div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-plateaus">0</span>
+                        <span class="stat-label">Plateaux detectes</span>
+                    </div>
+                </article>
+            </div>
+
+            <div class="dashboard-charts">
+                <article class="chart-card">
+                    <h3>Volume hebdomadaire (4 sem)</h3>
+                    <canvas id="chart-weekly-volume"></canvas>
+                </article>
+                <article class="chart-card">
+                    <h3>Readiness Actuel</h3>
+                    <canvas id="chart-readiness-gauge" style="max-height:200px"></canvas>
+                </article>
+                <article class="chart-card" style="grid-column: span 2;">
+                    <h3>Readiness (14j)</h3>
+                    <canvas id="chart-readiness-trend"></canvas>
+                </article>
+                <article class="chart-card" id="cardio-chart-container" style="display:none;">
+                    <h3>Allure & FC Cardio (4 sem)</h3>
+                    <canvas id="chart-cardio-trend"></canvas>
+                </article>
+            </div>
+
+            <div class="dashboard-bottom">
+                <article class="card">
+                    <div class="card-header">
+                        <h3>Conseils du jour</h3>
+                        <span class="badge" id="advice-count">0</span>
+                    </div>
+                    <div id="today-advice" class="advice-list"></div>
+                </article>
+                <article class="card">
+                    <h3>Seances recentes</h3>
+                    <div id="recent-workouts" class="workout-list"></div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Onglet Seance du jour -->
+        <section id="tab-today" class="tab-content" role="tabpanel">
+            <div class="tab-header">
+                <h2>Seance du jour</h2>
+                <div class="tab-actions">
+                    <span class="workout-date" id="workout-date"></span>
+                    <select id="workout-date-select" class="filter-select" style="width:auto"></select>
+                </div>
+            </div>
+
+            <div id="today-workout" class="workout-detail">
+                <!-- Rempli dynamiquement -->
+            </div>
+
+            <div id="today-completed" class="workout-completed" style="display:none">
+                <h3>Seance deja effectuee</h3>
+                <div id="completed-detail"></div>
+            </div>
+        </section>
+
+        <!-- Onglet Logger seance -->
+        <section id="tab-log" class="tab-content" role="tabpanel">
+            <div class="tab-header">
+                <h2>Logger une seance</h2>
+                <div class="tab-actions">
+                    <button class="btn-secondary" id="btn-import-strava">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 6px;">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        Importer Strava (TCX)
+                    </button>
+                    <input type="file" id="strava-file-input" accept=".tcx" multiple hidden>
+                </div>
+            </div>
+
+            <div id="strava-import-preview" style="display:none; margin-bottom: var(--space-lg);"></div>
+
+            <div id="log-workout-form" class="log-form">
+                <p class="settings-hint">Remplis tes series reelles. Les exercices viennent de ta seance planifiee.</p>
+                <div id="log-exercises"></div>
+                <div class="log-session-meta">
+                    <div class="form-group">
+                        <label>Duree reelle (min)</label>
+                        <input type="number" id="log-duration" min="10" max="300" placeholder="60">
+                    </div>
+                    <div class="form-group">
+                        <label>RPE global seance (1-10)</label>
+                        <input type="range" id="log-session-rpe" min="1" max="10" value="7">
+                        <output id="log-rpe-value">7</output>
+                    </div>
+                    <div class="form-group">
+                        <label>Humeur avant (1-10)</label>
+                        <input type="range" id="log-mood-pre" min="1" max="10" value="7">
+                        <output id="log-mood-pre-value">7</output>
+                    </div>
+                    <div class="form-group">
+                        <label>Humeur apres (1-10)</label>
+                        <input type="range" id="log-mood-post" min="1" max="10" value="7">
+                        <output id="log-mood-post-value">7</output>
+                    </div>
+                    <div class="form-group">
+                        <label>Sommeil (h)</label>
+                        <input type="number" id="log-sleep" step="0.5" min="0" max="16" placeholder="8">
+                    </div>
+                    <div class="form-group">
+                        <label>HRV (ms)</label>
+                        <input type="number" id="log-hrv" min="10" max="200" placeholder="65">
+                    </div>
+                </div>
+                <button class="btn-primary" id="btn-save-workout" style="width:100%;margin-top:1rem">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                        <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                        <polyline points="7 3 7 8 15 8"></polyline>
+                    </svg>
+                    Enregistrer la seance
+                </button>
+            </div>
+
+            <div id="log-success" class="success-message" style="display:none">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--color-success);margin-bottom:1rem">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <h3>Seance enregistree !</h3>
+                <p id="log-summary"></p>
+                <button class="btn-primary" id="btn-log-another">Logger une autre seance</button>
+            </div>
+        </section>
+
+        <!-- Onglet Metriques -->
+        <section id="tab-metrics" class="tab-content" role="tabpanel">
+            <div class="tab-header">
+                <h2>Metriques corporelles & recuperation</h2>
+            </div>
+
+            <div class="metrics-tabs">
+                <button class="metrics-tab active" data-metric-tab="body">Corps</button>
+                <button class="metrics-tab" data-metric-tab="recovery">Recuperation</button>
+            </div>
+
+            <!-- Corps -->
+            <div id="metric-body" class="metric-panel active">
+                <article class="card">
+                    <h3>Ajouter mesures</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="body-date">Date</label>
+                            <input type="date" id="body-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="body-weight">Poids (kg) *</label>
+                            <input type="number" id="body-weight" step="0.1" min="30" max="200" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="body-fat">% Gras</label>
+                            <input type="number" id="body-fat" step="0.1" min="3" max="50">
+                        </div>
+                        <div class="form-group">
+                            <label for="body-waist">Tour taille (cm)</label>
+                            <input type="number" id="body-waist" step="0.1" min="40" max="150">
+                        </div>
+                        <div class="form-group">
+                            <label for="body-hip">Tour hanches (cm)</label>
+                            <input type="number" id="body-hip" step="0.1" min="50" max="180">
+                        </div>
+                        <div class="form-group">
+                            <label for="body-chest">Tour poitrine (cm)</label>
+                            <input type="number" id="body-chest" step="0.1" min="60" max="180">
+                        </div>
+                        <div class="form-group">
+                            <label for="body-arm">Tour bras (cm)</label>
+                            <input type="number" id="body-arm" step="0.1" min="20" max="60">
+                        </div>
+                        <div class="form-group">
+                            <label for="body-thigh">Tour cuisse (cm)</label>
+                            <input type="number" id="body-thigh" step="0.1" min="30" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="body-method">Methode</label>
+                            <select id="body-method">
+                                <option value="scale_bioimpedance">Balance impedancemetre</option>
+                                <option value="caliper">Pince a plis</option>
+                                <option value="dexa">DEXA</option>
+                                <option value="tape_measure">Metre ruban</option>
+                                <option value="visual_estimate">Estimation visuelle</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="body-notes">Notes</label>
+                            <input type="text" id="body-notes" placeholder="Conditions de mesure...">
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="btn-save-body">Enregistrer</button>
+                </article>
+
+                <article class="card">
+                    <h3>Historique</h3>
+                    <div class="table-container">
+                        <table id="body-history-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Poids</th>
+                                    <th>% Gras</th>
+                                    <th>Taille</th>
+                                    <th>Hanches</th>
+                                    <th>Poitrine</th>
+                                    <th>Bras</th>
+                                    <th>Cuisse</th>
+                                    <th>Methode</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="body-history-tbody"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Recuperation -->
+            <div id="metric-recovery" class="metric-panel">
+                <article class="card">
+                    <h3>Recuperation quotidienne</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="rec-date">Date</label>
+                            <input type="date" id="rec-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="rec-sleep">Heures sommeil *</label>
+                            <input type="number" id="rec-sleep" step="0.5" min="0" max="16" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rec-sleep-quality">Qualite sommeil (1-10)</label>
+                            <input type="range" id="rec-sleep-quality" min="1" max="10" value="7">
+                            <output id="rec-sleep-quality-value">7</output>
+                        </div>
+                        <div class="form-group">
+                            <label for="rec-hrv">HRV (ms)</label>
+                            <input type="number" id="rec-hrv" min="10" max="200">
+                        </div>
+                        <div class="form-group">
+                            <label for="rec-rhr">FC Repos (bpm)</label>
+                            <input type="number" id="rec-rhr" min="30" max="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="rec-fatigue">Fatigue (1-10, 1=frais)</label>
+                            <input type="range" id="rec-fatigue" min="1" max="10" value="3">
+                            <output id="rec-fatigue-value">3</output>
+                        </div>
+                        <div class="form-group">
+                            <label for="rec-soreness">Courbatures (1-10)</label>
+                            <input type="range" id="rec-soreness" min="1" max="10" value="2">
+                            <output id="rec-soreness-value">2</output>
+                        </div>
+                        <div class="form-group">
+                            <label for="rec-motivation">Motivation (1-10)</label>
+                            <input type="range" id="rec-motivation" min="1" max="10" value="7">
+                            <output id="rec-motivation-value">7</output>
+                        </div>
+                        <div class="form-group">
+                            <label for="rec-stress">Stress (1-10)</label>
+                            <input type="range" id="rec-stress" min="1" max="10" value="4">
+                            <output id="rec-stress-value">4</output>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>
+                                <input type="checkbox" id="rec-illness"> Maladie / Blessure
+                            </label>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="rec-notes">Notes</label>
+                            <textarea id="rec-notes" rows="2" placeholder="Contexte, sensations..."></textarea>
+                        </div>
+                    </div>
+                    <div class="readiness-preview" id="readiness-preview">
+                        <span>Readiness estime: </span>
+                        <strong id="preview-readiness">--</strong>/100
+                    </div>
+                    <button class="btn-primary" id="btn-save-recovery">Enregistrer</button>
+                </article>
+
+                <article class="card">
+                    <h3>Historique recuperation (14j)</h3>
+                    <div class="table-container">
+                        <table id="recovery-history-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Sommeil</th>
+                                    <th>Qualite</th>
+                                    <th>HRV</th>
+                                    <th>FC Repos</th>
+                                    <th>Fatigue</th>
+                                    <th>Courbatures</th>
+                                    <th>Motivation</th>
+                                    <th>Stress</th>
+                                    <th>Readiness</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="recovery-history-tbody"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Onglet Nutrition -->
+        <section id="tab-nutrition" class="tab-content" role="tabpanel">
+            <div class="tab-header">
+                <h2>Tracker nutrition</h2>
+                <div class="tab-actions">
+                    <span class="nutrition-date-summary" id="nutrition-date-summary"></span>
+                    <input type="date" id="nutrition-date" class="filter-input" style="width:auto">
+                </div>
+            </div>
+
+            <div class="nutrition-summary-cards" id="nutrition-summary">
+                <!-- Rempli dynamiquement -->
+            </div>
+
+            <article class="card">
+                <h3>Ajouter un repas</h3>
+                <div class="form-grid" id="meal-form">
+                    <div class="form-group">
+                        <label for="meal-type">Type *</label>
+                        <select id="meal-type" required>
+                            <option value="breakfast">Petit-dejeuner</option>
+                            <option value="lunch">Dejeuner</option>
+                            <option value="dinner">Diner</option>
+                            <option value="pre_workout">Pre-workout</option>
+                            <option value="post_workout">Post-workout</option>
+                            <option value="snack">Collation</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="meal-name">Nom / Description *</label>
+                        <input type="text" id="meal-name" required placeholder="Ex: Poulet riz brocoli">
+                    </div>
+                    <div class="form-group">
+                        <label for="meal-calories">Calories</label>
+                        <input type="number" id="meal-calories" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="meal-protein">Proteines (g)</label>
+                        <input type="number" id="meal-protein" step="0.1" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="meal-carbs">Glucides (g)</label>
+                        <input type="number" id="meal-carbs" step="0.1" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="meal-fat">Lipides (g)</label>
+                        <input type="number" id="meal-fat" step="0.1" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="meal-fiber">Fibres (g)</label>
+                        <input type="number" id="meal-fiber" step="0.1" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="meal-time">Heure</label>
+                        <input type="time" id="meal-time">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>
+                            <input type="checkbox" id="meal-estimated"> Estimation (non pese)
+                        </label>
+                    </div>
+                </div>
+                <button class="btn-primary" id="btn-add-meal">Ajouter le repas</button>
+            </article>
+
+            <article class="card">
+                <h3>Repas du jour</h3>
+                <div id="meals-list" class="meals-list"></div>
+            </article>
+
+            <article class="card">
+                <h3>Hydratation & Supplements</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="water-l">Eau (L)</label>
+                        <input type="number" id="water-l" step="0.1" min="0" max="10" value="0">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="supplements">Supplements (separes par virgules)</label>
+                        <input type="text" id="supplements" placeholder="Creatine, Omega-3, Vitamine D, Magnesium...">
+                    </div>
+                </div>
+                <button class="btn-secondary" id="btn-save-nutrition-extras">Sauvegarder</button>
+            </article>
+        </section>
+
+        <!-- Onglet Analyse -->
+        <section id="tab-analysis" class="tab-content" role="tabpanel">
+            <div class="tab-header">
+                <h2>Analyse de performance</h2>
+            </div>
+
+            <div class="analysis-grid">
+                <article class="card">
+                    <h3>Progression exercices</h3>
+                    <div id="exercise-progress-list"></div>
+                </article>
+                <article class="card">
+                    <h3>Volume musculaire (28j)</h3>
+                    <div class="table-container">
+                        <table id="muscle-volume-table">
+                            <thead>
+                                <tr><th>Muscle</th><th>Series</th><th>Volume (kg)</th><th>Freq/sem</th></tr>
+                            </thead>
+                            <tbody id="muscle-volume-tbody"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+
+            <div class="analysis-grid">
+                <article class="card">
+                    <h3>Readiness detaillee</h3>
+                    <div id="readiness-detail"></div>
+                </article>
+                <article class="card">
+                    <h3>Composition corporelle</h3>
+                    <div id="body-comp-trend"></div>
+                    <canvas id="chart-weight-trend" style="max-height:200px"></canvas>
+                </article>
+            </div>
+
+            <article class="card">
+                <h3>Plateaux detectes</h3>
+                <div id="plateaus-list"></div>
+            </article>
+
+            <article class="card">
+                <h3>Resume semaine</h3>
+                <div id="weekly-summary"></div>
+            </article>
+        </section>
+
+        <!-- Onglet Programme -->
+        <section id="tab-program" class="tab-content" role="tabpanel">
+            <div class="tab-header">
+                <h2>Programme d'entrainement</h2>
+                <div class="tab-actions">
+                    <button class="btn-primary" id="btn-generate-program">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg>
+                        Generer / Regenerer
+                    </button>
+                    <button class="btn-secondary" id="btn-next-mesocycle">Mesocycle suivant</button>
+                </div>
+            </div>
+
+            <article class="card" id="program-config">
+                <h3>Configuration</h3>
+                <div class="config-grid">
+                    <div class="form-group">
+                        <label>Duree mesocycle (semaines)</label>
+                        <select id="program-weeks">
+                            <option value="4">4 sem</option>
+                            <option value="6" selected>6 sem</option>
+                            <option value="8">8 sem</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Type de mesocycle</label>
+                        <select id="program-meso-type">
+                            <option value="accumulation">Accumulation</option>
+                            <option value="intensification">Intensification</option>
+                            <option value="realization">Realisation</option>
+                            <option value="deload">Deload</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date de debut</label>
+                        <input type="date" id="program-start-date">
+                    </div>
+                </div>
+                <button class="btn-primary" id="btn-apply-program-config">Appliquer</button>
+            </article>
+
+            <div id="training-program" class="training-program">
+                <!-- Rempli dynamiquement -->
+            </div>
+        </section>
+
+        <!-- Onglet Parametres -->
+        <section id="tab-settings" class="tab-content" role="tabpanel">
+            <div class="tab-header">
+                <h2>Parametres</h2>
+            </div>
+
+            <div class="settings-sections">
+                <article class="card settings-section">
+                    <h3>Profil</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="profile-name">Prenom</label>
+                            <input type="text" id="profile-name" placeholder="Votre prenom">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-birth">Date naissance</label>
+                            <input type="date" id="profile-birth">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-sex">Sexe</label>
+                            <select id="profile-sex">
+                                <option value="male">Homme</option>
+                                <option value="female">Femme</option>
+                                <option value="other">Autre</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-height">Taille (cm)</label>
+                            <input type="number" id="profile-height" min="100" max="250" placeholder="175">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-weight">Poids actuel (kg)</label>
+                            <input type="number" id="profile-weight" step="0.1" min="30" max="200" placeholder="75">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-bf">% Gras</label>
+                            <input type="number" id="profile-bf" step="0.1" min="3" max="50" placeholder="15">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-activity">Niveau d'activite</label>
+                            <select id="profile-activity">
+                                <option value="sedentary">Sedentaire</option>
+                                <option value="light">Leger (1-3j/sem)</option>
+                                <option value="moderate">Modere (3-5j/sem)</option>
+                                <option value="active">Actif (6-7j/sem)</option>
+                                <option value="very_active">Tres actif</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-equipment">Equipement</label>
+                            <select id="profile-equipment">
+                                <option value="none">Poids de corps</option>
+                                <option value="minimal">Halteres, bandes, tapis</option>
+                                <option value="home_gym">Home gym (rack, barre, banc)</option>
+                                <option value="commercial_gym">Salle complete</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-days">Jours entrainement/sem</label>
+                            <input type="number" id="profile-days" min="1" max="7" value="3">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-duration">Duree seance (min)</label>
+                            <input type="number" id="profile-duration" min="20" max="180" value="60">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-split">Split prefere</label>
+                            <select id="profile-split">
+                                <option value="">Auto</option>
+                                <option value="full_body">Full Body</option>
+                                <option value="upper_lower">Upper/Lower</option>
+                                <option value="push_pull_legs">Push/Pull/Legs</option>
+                                <option value="hybrid">Hybride</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-goals">Objectifs principaux (max 3)</label>
+                            <select id="profile-goals" multiple size="5">
+                                <option value="strength">Force</option>
+                                <option value="hypertrophy">Hypertrophie</option>
+                                <option value="power">Puissance</option>
+                                <option value="endurance">Endurance</option>
+                                <option value="vo2max">VO2max</option>
+                                <option value="fat_loss">Perte de gras</option>
+                                <option value="recomposition">Recomposition</option>
+                                <option value="mobility">Mobilite</option>
+                                <option value="health">Sante longevite</option>
+                            </select>
+                            <small>Maintenez Ctrl/Cmd pour selectionner plusieurs</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-injuries">Blessures / Limitations</label>
+                            <input type="text" id="profile-injuries" placeholder="ex: epaule droite, genou gauche (separes par virgules)">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-protein">Proteines cibles (g/kg)</label>
+                            <input type="number" id="profile-protein" step="0.1" min="1" max="3.5" value="2.0">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-calories">Calories cibles (optionnel)</label>
+                            <input type="number" id="profile-calories" min="1000" max="5000" placeholder="Auto (TDEE)">
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="btn-save-profile">Enregistrer le profil</button>
+                </article>
+
+                <article class="card settings-section">
+                    <h3>Modules</h3>
+                    <div class="form-group" style="display: flex; align-items: center; gap: var(--space-md);">
+                        <label style="display: flex; align-items: center; gap: var(--space-sm); cursor: pointer; margin: 0;">
+                            <input type="checkbox" id="toggle-nutrition" checked>
+                            <span>Activer le module Nutrition</span>
+                        </label>
+                    </div>
+                    <p class="settings-hint" style="margin-top: var(--space-sm);">Desactive pour masquer l'onglet Nutrition et simplifier l'interface.</p>
+                </article>
+
+                <article class="card settings-section">
+                    <h3>Donnees</h3>
+                    <div class="settings-actions">
+                        <button class="btn-secondary" id="btn-export-data">Exporter (JSON)</button>
+                        <button class="btn-secondary" id="btn-import-data">Importer (JSON)</button>
+                        <input type="file" id="import-json-file" accept=".json" hidden>
+                        <button class="btn-outline" id="btn-clear-data" style="color: var(--color-red);">Tout effacer</button>
+                    </div>
+                    <div class="settings-hint">
+                        <p>Les donnees sont stockees localement dans votre navigateur (localStorage).</p>
+                        <p>L'export JSON est compatible avec le backend Python (meme structure).</p>
+                    </div>
+                </article>
+
+                <article class="card settings-section">
+                    <h3>A propos</h3>
+                    <p><strong>The Eye Sports v1.0</strong> - Application d'entrainement personnalisee locale</p>
+                    <p>Fonctionnalites : Programmes adaptatifs (periodisation), Seances generees, Analyse performance, Readiness quotidienne, Conseils contextuels (nutrition, recuperation, training), Tracking nutrition, Metriques corporelles.</p>
+                    <p><strong>Sources :</strong> Periodisation classique, RPE/Double progression, ACWR (charge aigue/chronique), Timing nutriments, Mifflin-St Jeor (TDEE).</p>
+                    <p>Architecture modulaire prete pour migration web (FastAPI + React).</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modales -->
+    <dialog id="modal-exercise-detail" class="modal modal-wide">
+        <header>
+            <h3 id="modal-exercise-title">Detail exercice</h3>
+            <button class="modal-close" data-close>&times;</button>
+        </header>
+        <div class="modal-body" id="modal-exercise-content"></div>
+        <footer>
+            <button class="btn-secondary" data-close>Fermer</button>
+        </footer>
+    </dialog>
+
+    <dialog id="modal-confirm" class="modal">
+        <header><h3>Confirmation</h3></header>
+        <div class="modal-body"><p id="confirm-message"></p></div>
+        <footer>
+            <button class="btn-secondary" data-close>Annuler</button>
+            <button class="btn-primary" id="btn-confirm-action" style="background: var(--color-red);">Confirmer</button>
+        </footer>
+    </dialog>
+
+    <dialog id="modal-advice-detail" class="modal">
+        <header>
+            <h3 id="modal-advice-title">Detail conseil</h3>
+            <button class="modal-close" data-close>&times;</button>
+        </header>
+        <div class="modal-body" id="modal-advice-content"></div>
+        <footer>
+            <button class="btn-secondary" data-close>Fermer</button>
+        </footer>
+    </dialog>
+
+    <footer class="app-footer">
+        <p>The Eye Sports - Entrainement personnalise local | Donnees stockees localement dans votre navigateur | Compatible backend Python</p>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

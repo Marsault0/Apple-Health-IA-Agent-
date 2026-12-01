@@ -1,0 +1,15 @@
+{
+  "id": "3a1bf4cf-ddc8-4c58-a898-0b8e9f95fb9a",
+  "date": "2026-11-16",
+  "sleep_hours": 8.0,
+  "sleep_quality": 8,
+  "hrv_ms": 65,
+  "resting_hr": 55,
+  "fatigue": 3,
+  "soreness": 2,
+  "motivation": 8,
+  "stress": 4,
+  "illness_injury": false,
+  "notes": "",
+  "recorded_at": "2026-11-16T21:55:47.129552"
+}

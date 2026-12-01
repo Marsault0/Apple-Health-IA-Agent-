@@ -1,0 +1,14 @@
+{
+  "id": "f6ba79cf-561e-4ee6-9523-350b3771899f",
+  "exercise_category": "squat",
+  "progression_type": "double_progression",
+  "load_increment_kg": 2.5,
+  "rep_range": [
+    6,
+    10
+  ],
+  "target_rpe": 7,
+  "deload_every_weeks": 6,
+  "deload_volume_pct": 0.6,
+  "deload_intensity_pct": 0.8
+}
